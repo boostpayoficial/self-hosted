@@ -1,0 +1,19 @@
+Options -Indexes
+RewriteEngine On
+
+# Repassa o header Authorization para o PHP (essencial para Bearer token no Apache)
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Rotas limpas
+RewriteRule ^mcp/?$ mcp.php [L,QSA]
+RewriteRule ^f/([a-zA-Z0-9]+)/?$ file.php?id=$1 [L,QSA]
+
+# Bloqueia acesso direto a arquivos internos e de configuração
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^docker/ - [F,L]
+RewriteRule ^\.env - [F,L]
+RewriteRule ^uploads/_meta/ - [F,L]
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
